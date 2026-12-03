@@ -6,3 +6,5 @@ dist/
 .expo/
 .DS_Store
 *.log
+
+/generated/prisma
