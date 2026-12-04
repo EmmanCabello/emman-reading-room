@@ -41,6 +41,7 @@ export function CatalogPage() {
   return (
     <div className="page">
       <header className="page__head">
+        
         <span className="eyebrow">The catalogue</span>
         <h1>{filters.q ? `Results for "${filters.q}"` : "Browse the reading rooms"}</h1>
         <p className="muted">

@@ -6,8 +6,8 @@ const BASE_KEY = "emman.library.apiBase";
 
 /** Android emulators reach the host machine at 10.0.2.2. Override on the Account tab for a real phone. */
 export const DEFAULT_API_BASE =
-  process.env.EXPO_PUBLIC_API_URL ?? (Platform.OS === "android" ? "http://10.0.2.2:4100" : "http://localhost:4100");
-
+  process.env.EXPO_PUBLIC_API_URL ?? "http://192.168.1.15:4100";
+  
 let apiBase = DEFAULT_API_BASE;
 let token: string | null = null;
 

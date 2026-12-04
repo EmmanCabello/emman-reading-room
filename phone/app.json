@@ -6,10 +6,18 @@
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "backgroundColor": "#F7F4EB",
-    "platforms": ["android", "ios"],
+    "platforms": [
+      "android",
+      "ios"
+    ],
     "android": {
       "package": "local.emman.library",
       "backgroundColor": "#F7F4EB"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "f68e4d91-2130-440b-ac43-0841e036b7ea"
+      }
     }
   }
 }

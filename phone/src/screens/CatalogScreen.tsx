@@ -21,6 +21,13 @@ export function CatalogScreen() {
   const [term, setTerm] = useState("");
   const [room, setRoom] = useState("");
   const [rooms, setRooms] = useState<Room[]>([]);
+  type SortOption = "relevance" | "title" | "author" | "year";
+
+  const [sort, setSort] = useState<SortOption | null>(null);
+
+  // Automatically use relevance for searches and title when browsing.
+  // A manually selected sort option overrides this.
+  const effectiveSort: SortOption = sort ?? (term.trim() ? "relevance" : "title");
   const [items, setItems] = useState<Work[]>([]);
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
@@ -40,7 +47,13 @@ export function CatalogScreen() {
       setLoading(true);
       try {
         const res = await call<SearchResult>("/catalog", {
-          query: { q: term.trim(), room, page: nextPage, pageSize: 20 }
+          query: {
+            q: term.trim(),
+            room,
+            sort: effectiveSort,
+            page: nextPage,
+            pageSize: 20
+          }
         });
         if (id !== requestId.current) return;
         setItems((prev) => (replace ? res.items : [...prev, ...res.items]));
@@ -53,7 +66,7 @@ export function CatalogScreen() {
         if (id === requestId.current) setLoading(false);
       }
     },
-    [term, room]
+    [term, room, effectiveSort]
   );
 
   useEffect(() => {
@@ -90,6 +103,37 @@ export function CatalogScreen() {
                 <RoomChip key={r.key} label={`${r.label} (${r.count})`} active={room === r.key} onPress={() => setRoom(r.key)} />
               ))}
             </ScrollView>
+            <View style={{ gap: 8 }}>
+              <Text style={styles.sortLabel}>Sort by</Text>
+              <ScrollView
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                contentContainerStyle={{ gap: 8 }}
+              >
+                {term.trim() !== "" && (
+                  <RoomChip
+                    label="Relevance"
+                    active={effectiveSort === "relevance"}
+                    onPress={() => setSort("relevance")}
+                  />
+                )}
+                <RoomChip
+                  label="Title"
+                  active={effectiveSort === "title"}
+                  onPress={() => setSort("title")}
+                />
+                <RoomChip
+                  label="Author"
+                  active={effectiveSort === "author"}
+                  onPress={() => setSort("author")}
+                />
+                <RoomChip
+                  label="Year published"
+                  active={effectiveSort === "year"}
+                  onPress={() => setSort("year")}
+                />
+              </ScrollView>
+            </View>
             <AllowanceStrip />
             {error && <Notice kind="error" text={error} />}
             <Text style={styles.count}>{total} title{total === 1 ? "" : "s"}</Text>
@@ -146,6 +190,11 @@ const styles = StyleSheet.create({
     borderColor: palette.borderStrong,
     backgroundColor: palette.white,
     color: palette.text
+  },
+  sortLabel: {
+    fontSize: 12,
+    fontWeight: "700",
+    color: palette.muted
   },
   chip: {
     paddingHorizontal: 14,

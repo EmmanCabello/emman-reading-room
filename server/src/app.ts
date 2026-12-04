@@ -77,7 +77,7 @@ export function createApp() {
 
 if (require.main === module) {
   const app = createApp();
-  app.listen(env.port, () => {
+  app.listen(env.port, "0.0.0.0", () => {
     console.log(`Emman Reading Room API listening on http://localhost:${env.port}`);
     console.log(`Archival Research Curator mode: ${env.openaiKey ? "online (OpenAI)" : "offline (rule-based planner)"}`);
   });
