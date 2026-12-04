@@ -32,7 +32,7 @@ const text = (name: string, fallback: string): string => {
 // Keep the SQLite file next to the Prisma schema regardless of the working directory.
 // On Render, configure DATABASE_URL with your Supabase PostgreSQL connection string.
 if (!process.env.DATABASE_URL) {
-  process.env.DATABASE_URL = "file:./emman-archive.db";
+  process.env.DATABASE_URL = "postgresql://postgres:T1yvufTsznpCn5Qu@db.spktqdrywtjcoldhkjli.supabase.co:5432/postgres";
 }
 
 export const env = {
