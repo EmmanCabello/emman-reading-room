@@ -1,3 +1,4 @@
+
 import fs from "node:fs";
 import path from "node:path";
 
@@ -11,8 +12,10 @@ function findServerRoot(): string {
   }
   return dir;
 }
+
 const serverRoot = findServerRoot();
 const dotenvPath = path.join(serverRoot, ".env");
+
 if (fs.existsSync(dotenvPath)) {
   try {
     process.loadEnvFile(dotenvPath);
@@ -27,23 +30,39 @@ const text = (name: string, fallback: string): string => {
 };
 
 // Keep the SQLite file next to the Prisma schema regardless of the working directory.
+// On Render, configure DATABASE_URL with your Supabase PostgreSQL connection string.
 if (!process.env.DATABASE_URL) {
   process.env.DATABASE_URL = "file:./emman-archive.db";
 }
 
 export const env = {
   port: Number(text("PORT", "4100")),
+
   jwtSecret: text("JWT_SECRET", "change-me-emman-reading-room"),
-  clientOrigins: text("CLIENT_ORIGIN", "http://localhost:5173")
+
+  // Separate multiple allowed frontend origins with commas.
+  clientOrigins: text(
+    "CLIENT_ORIGIN",
+    "http://localhost:5173,https://emman-reading-room.pages.dev"
+  )
     .split(",")
-    .map((s) => s.trim()),
+    .map((s) => s.trim())
+    .filter(Boolean),
+
   openaiKey: process.env.OPENAI_API_KEY?.trim() || "",
+
   openaiModel: text("OPENAI_MODEL", "gpt-4o-mini"),
-  openaiBaseUrl: text("OPENAI_BASE_URL", "https://api.openai.com/v1").replace(/\/$/, ""),
+
+  openaiBaseUrl: text(
+    "OPENAI_BASE_URL",
+    "https://api.openai.com/v1"
+  ).replace(/\/$/, ""),
+
   limits: {
     guestDistinctTitles: 5,
     readerDistinctTitles: 10
   },
+
   paths: {
     serverRoot,
     dataDir: path.join(serverRoot, "src", "data")
@@ -51,3 +70,4 @@ export const env = {
 };
 
 export type Env = typeof env;
+
