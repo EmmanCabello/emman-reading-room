@@ -68,7 +68,6 @@ export function createApp() {
       return res.status(400).json({ error: { code: "BAD_JSON", message: "Request body is not valid JSON." } });
     }
     console.error("[SERVER ERROR]", err);
-
     res.status(500).json({
       error: {
         code: "INTERNAL",
