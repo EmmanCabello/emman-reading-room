@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { call } from "../../lib/api";
 import type { SearchResult, Work } from "../../lib/types";
-import "./SearchAutocomplete.css";
+import "./SearchAutoComplete.css";
 
 export function SearchAutocomplete() {
   const navigate = useNavigate();
