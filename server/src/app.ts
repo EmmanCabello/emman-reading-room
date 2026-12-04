@@ -33,7 +33,7 @@ export function createApp() {
       credentials: true,
     })
   );
-  
+
   app.use(express.json({ limit: "64kb" }));
   app.use(identifyVisitor);
 
@@ -67,8 +67,14 @@ export function createApp() {
     if (err instanceof SyntaxError && "body" in err) {
       return res.status(400).json({ error: { code: "BAD_JSON", message: "Request body is not valid JSON." } });
     }
-    console.error(err);
-    res.status(500).json({ error: { code: "INTERNAL", message: "Something went wrong on the server." } });
+    console.error("[SERVER ERROR]", err);
+
+    res.status(500).json({
+      error: {
+        code: "INTERNAL",
+        message: "Something went wrong on the server."
+      }
+    });
   };
   app.use(onError);
 
